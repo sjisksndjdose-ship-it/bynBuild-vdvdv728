@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop"
+                android:src="@drawable/atyaf_logo" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="2dp"
+                    android:text="MTProto • Live Bridge"
+                    android:textColor="@color/text_white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/app_name"
+                    android:textColor="@color/purple_bright"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="الحسابات: 0 | البلاغات: 0"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Send Panel Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="قائمة الإرسال"
+                android:textColor="@color/purple_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="نوع المخالفة:"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spReason"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/card_elevated" />
+
+            <EditText
+                android:id="@+id/etTargets"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:gravity="top|start"
+                android:hint="روابط الأهداف (كل رابط في سطر)\nمثال: https://t.me/channel/123"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <EditText
+                android:id="@+id/etTemplate"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:gravity="top|start"
+                android:hint="نص الكليشه / سبب البلاغ"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etCount"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="@color/card_elevated"
+                    android:hint="عدد البلاغات"
+                    android:inputType="number"
+                    android:padding="10dp"
+                    android:text="1"
+                    android:textColor="@color/text_white" />
+
+                <EditText
+                    android:id="@+id/etSleep"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@color/card_elevated"
+                    android:hint="التأخير (ث)"
+                    android:inputType="numberDecimal"
+                    android:padding="10dp"
+                    android:text="5"
+                    android:textColor="@color/text_white" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnStartReport"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="2"
+                    android:backgroundTint="@color/purple_primary"
+                    android:text="بدء الإرسال"
+                    android:textColor="@color/text_white"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnStopReport"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/danger_red"
+                    android:text="إيقاف"
+                    android:textColor="@color/text_white"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Logs Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="سجل البلاغات وحالة العمليات"
+                android:textColor="@color/purple_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@color/card_elevated"
+                android:padding="10dp"
+                android:text="[جاهز] أدخل رابط خادم Telethon في الإعدادات لإرسال بلاغات حقيقية."
+                android:textColor="@color/text_white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Settings Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="الإعدادات وإدارة الحسابات"
+                android:textColor="@color/purple_bright"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etBridgeUrl"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:hint="رابط خادم Telethon (مثال: https://your-bridge.example.com)"
+                android:inputType="textUri"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <Button
+                android:id="@+id/btnSaveBridge"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/card_elevated"
+                android:text="حفظ رابط الخادم"
+                android:textColor="@color/purple_bright" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:hint="رقم الهاتف مع رمز الدولة (مثال: +9647...)"
+                android:inputType="phone"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSendCode"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/purple_primary"
+                    android:text="إرسال كود الدخول"
+                    android:textColor="@color/text_white"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnAddSession"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/card_elevated"
+                    android:text="إضافة جلسة"
+                    android:textColor="@color/purple_bright"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etCode"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:hint="كود التحقق (OTP)"
+                android:inputType="number"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <EditText
+                android:id="@+id/et2fa"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/card_elevated"
+                android:hint="كلمة مرور التحقق بخطوتين (2FA - اختياري)"
+                android:inputType="textPassword"
+                android:padding="10dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_muted" />
+
+            <Button
+                android:id="@+id/btnVerifyLogin"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/success_green"
+                android:text="تأكيد الدخول وحفظ الحساب"
+                android:textColor="@color/bg_black"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAccountsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="لا توجد حسابات محفوظة."
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnClearAccounts"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/card_elevated"
+                android:text="مسح جميع الحسابات المحفوظة"
+                android:textColor="@color/danger_red" />
+
+            <Button
+                android:id="@+id/btnJoinPrivate"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/card_elevated"
+                android:text="انضمام الحسابات للمحادثات الخاصة"
+                android:textColor="@color/purple_bright" />
+
+            <!-- Developer Info Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_elevated"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="حسابات المطور"
+                    android:textColor="@color/purple_bright"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="• تيليجرام: @yokairos"
+                    android:textColor="@color/text_white"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="• تيك توك: @nq6q6"
+                    android:textColor="@color/text_white"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="• إنستغرام: @nq6q6"
+                    android:textColor="@color/text_white"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
